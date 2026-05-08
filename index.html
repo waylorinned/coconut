@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Симулятор Кокоса: Сюжет</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="achievement-popup" class="achievement">🏆 Достижение!</div>
+    <canvas id="gameCanvas"></canvas>
+
+    <div id="ui-layer">
+        <div id="top-panel">
+            <div class="stats-container">
+                <div class="stat-box"><label>❤️</label><div class="bar-bg"><div id="health-bar" class="fill green"></div></div></div>
+                <div class="stat-box"><label>💧</label><div class="bar-bg"><div id="thirst-bar" class="fill blue"></div></div></div>
+                <div class="stat-box"><label>🍖</label><div class="bar-bg"><div id="hunger-bar" class="fill orange"></div></div></div>
+                <div class="stat-box"><label>⚡</label><div class="bar-bg"><div id="energy-bar" class="fill purple"></div></div></div>
+                <div class="stat-box" style="grid-column: span 2;"><label>😊</label><div class="bar-bg"><div id="mood-bar" class="fill yellow"></div></div></div>
+            </div>
+            <div class="info-panel">
+                <div id="day-counter">День: 1</div>
+                <div id="biome-name">📍 Пляж</div>
+                <div id="event-log">Погода: Ясно</div>
+            </div>
+        </div>
+
+        <div id="buffs-panel" class="buffs-container"></div>
+
+        <div id="bottom-panel">
+            <div class="action-buttons">
+                <button id="btn-action" class="action-btn">🌊 ПИТЬ</button>
+                <button id="btn-eat" class="action-btn">🥥 ПИТАТЬСЯ</button>
+            </div>
+            <div class="action-buttons" style="margin-top: -10px;">
+                <button id="btn-stealth" class="action-btn" style="background: #27ae60;">🌿 ПРЯТАТЬСЯ</button>
+                <button id="btn-rest" class="action-btn">💤 СПАТЬ</button>
+                <button id="btn-inventory" class="action-btn menu-btn">🎒 КРАФТ</button>
+            </div>
+            
+            <div class="joystick-container">
+                <div class="move-btns">
+                    <button id="btn-left" class="circle-btn">◀</button>
+                    <button id="btn-right" class="circle-btn">▶</button>
+                </div>
+                <button id="btn-jump" class="circle-btn jump-btn">▲</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="inventory-modal" class="modal" style="display: none;">
+        <h2>🎒 Рюкзак & Крафт</h2>
+        <div class="inventory-grid" id="inv-grid"></div>
+        <h3>🛠 Крафт</h3>
+        <div id="crafting-list" class="crafting-list"></div>
+        <h3>🏆 Достижения</h3>
+        <div id="achievements-list" class="ach-list"></div>
+        <button id="btn-close-inv" class="close-btn">Закрыть</button>
+    </div>
+
+    <div id="sleep-modal" class="modal" style="display: none;">
+        <h2>Выбери время сна:</h2>
+        <p id="sleep-warning">Сон сытым восстанавливает ❤️</p>
+        <button class="sleep-btn" data-hours="3">3 часа (⚡+30, 💧-15)</button>
+        <button class="sleep-btn" data-hours="6">6 часов (⚡+60, 💧-35)</button>
+        <button class="sleep-btn" data-hours="9">9 часов (⚡+100, 💧-60)</button>
+        <button id="btn-cancel-sleep" class="close-btn">Отмена</button>
+    </div>
+
+    <div id="evolution-modal" class="modal" style="display: none;">
+        <h2 style="color: #9b59b6;">🧬 ВРЕМЯ ЭВОЛЮЦИИ</h2>
+        <p>Вы выжили 5 дней! Выберите путь развития:</p>
+        <button class="sleep-btn" style="background:#2ecc71" onclick="Evolve('sprout')">🌱 Росток (Быстрее бег и прыжок, но больше жажда)</button>
+        <button class="sleep-btn" style="background:#7f8c8d" onclick="Evolve('stone')">🪨 Каменный (Броня от урона, но медленнее)</button>
+    </div>
+
+    <div id="minigame-modal" class="modal" style="display: none;">
+        <h2 id="mg-title">Скиллчек!</h2>
+        <p id="mg-desc">Тапай быстро!</p>
+        <div class="mg-bar-bg"><div id="mg-progress" class="mg-fill"></div></div>
+        <button id="btn-mg-tap" class="jump-btn" style="margin-top: 20px; width: 100px; height: 100px;">ТАП!</button>
+    </div>
+
+    <div id="sleep-blackout"><h1 class="sleep-text">Сон...</h1></div>
+    <div id="damage-flash" style="display:none; position:absolute; top:0; left:0; width:100%; height:100%; background:rgba(255,0,0,0.4); z-index:80; pointer-events:none;"></div>
+
+    <div id="game-over" style="display: none;">
+        <h1 id="death-title">ВЫ ПОГИБЛИ</h1>
+        <p id="final-score">Дней: 0</p>
+        <button id="btn-restart">Переродиться</button>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="inventory.js"></script>
+    <script src="crafting.js"></script>
+    <script src="save.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

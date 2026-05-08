@@ -1,0 +1,59 @@
+* { box-sizing: border-box; user-select: none; -webkit-tap-highlight-color: transparent; }
+body, html { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background-color: #000; font-family: 'Segoe UI', sans-serif; touch-action: none; }
+#gameCanvas { position: absolute; top: 0; left: 0; width: 100vw; height: 100vh; z-index: 1; }
+
+.achievement { position: absolute; top: -60px; left: 50%; transform: translateX(-50%); background: #f1c40f; color: #000; padding: 10px 20px; border-radius: 20px; font-weight: bold; transition: 0.5s; z-index: 100; pointer-events: none; box-shadow: 0 4px 10px rgba(0,0,0,0.5); width: 80%; text-align: center; }
+.ach-show { top: 20px; }
+
+#ui-layer { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 10; display: flex; flex-direction: column; justify-content: space-between; pointer-events: none; }
+#top-panel { background: rgba(0, 0, 0, 0.7); padding: 10px; border-bottom-left-radius: 15px; border-bottom-right-radius: 15px; pointer-events: auto; color: white; }
+.stats-container { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 10px; }
+.stat-box { display: flex; align-items: center; gap: 5px; }
+.stat-box label { font-size: 14px; width: 20px; text-align: center; }
+.bar-bg { flex-grow: 1; height: 12px; background: rgba(255, 255, 255, 0.2); border-radius: 6px; overflow: hidden; border: 1px solid #000; }
+.fill { height: 100%; width: 100%; transition: width 0.2s ease; }
+.green { background: #2ecc71; } .blue { background: #3498db; } .yellow { background: #f1c40f; } .orange { background: #e67e22; } .purple { background: #9b59b6; }
+.info-panel { display: flex; justify-content: space-between; font-size: 13px; font-weight: bold; color: #ecf0f1; text-shadow: 1px 1px 2px #000; margin-top: 5px;}
+
+.buffs-container { position: absolute; top: 120px; left: 10px; display: flex; flex-direction: column; gap: 5px; pointer-events: none;}
+.buff-icon { background: rgba(0,0,0,0.6); color: white; padding: 5px 10px; border-radius: 15px; font-size: 12px; font-weight: bold; border: 1px solid rgba(255,255,255,0.3); }
+
+#bottom-panel { padding: 10px 15px 15px 15px; pointer-events: auto; background: linear-gradient(to top, rgba(0,0,0,0.9), transparent); }
+.action-buttons { display: flex; gap: 10px; margin-bottom: 10px; }
+.action-btn { flex: 1; padding: 10px; border: 2px solid rgba(255,255,255,0.5); background: rgba(41, 128, 185, 0.8); color: white; font-weight: bold; font-size: 13px; border-radius: 10px; transition: 0.1s; }
+.action-btn:active { background: rgba(41, 128, 185, 1); transform: translateY(2px); }
+.action-btn.disabled { background: rgba(127, 140, 141, 0.5); color: #bdc3c7; border-color: transparent; }
+.menu-btn { background: rgba(142, 68, 173, 0.8); }
+
+.joystick-container { display: flex; justify-content: space-between; align-items: flex-end; }
+.move-btns { display: flex; gap: 15px; }
+.circle-btn { width: 55px; height: 55px; border-radius: 50%; background: rgba(255, 255, 255, 0.2); border: 2px solid rgba(255, 255, 255, 0.5); color: white; font-size: 20px; display: flex; justify-content: center; align-items: center; }
+.circle-btn:active { background: rgba(255, 255, 255, 0.4); transform: scale(0.95); }
+.jump-btn { width: 65px; height: 65px; font-size: 26px; background: rgba(230, 126, 34, 0.8); }
+
+.modal { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: rgba(44, 62, 80, 0.95); padding: 20px; border-radius: 15px; border: 2px solid #34495e; color: white; z-index: 50; text-align: center; width: 90%; max-width: 400px; max-height: 80vh; overflow-y: auto; pointer-events: auto; }
+.modal h2 { margin-top: 0; color: #f1c40f; font-size: 20px; }
+.modal h3 { margin: 15px 0 10px 0; border-bottom: 1px solid #7f8c8d; padding-bottom: 5px; }
+.sleep-btn { display: block; width: 100%; padding: 12px; margin: 8px 0; background: #2980b9; color: white; border: none; border-radius: 8px; font-size: 13px; font-weight: bold; }
+.close-btn { background: #e74c3c; width: 100%; padding: 12px; border: none; border-radius: 8px; color: white; font-weight: bold; margin-top: 15px; }
+
+.inventory-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 10px; }
+.inv-item { background: rgba(0,0,0,0.5); padding: 10px; border-radius: 8px; font-size: 14px; border: 1px solid #7f8c8d; display: flex; flex-direction: column; }
+.craft-item { background: rgba(0,0,0,0.3); padding: 10px; border-radius: 8px; margin-bottom: 10px; text-align: left; border: 1px solid #95a5a6; display: flex; justify-content: space-between; align-items: center; }
+.craft-info { display: flex; flex-direction: column; font-size: 12px; }
+.craft-btn { background: #27ae60; color: white; border: none; padding: 8px 15px; border-radius: 5px; font-weight: bold; }
+
+/* Стили для ачивок */
+.ach-list { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; text-align: left; margin-bottom: 10px; }
+.ach-item { background: rgba(0,0,0,0.4); padding: 8px; border-radius: 5px; font-size: 11px; border: 1px solid #7f8c8d; opacity: 0.5; }
+.ach-item.unlocked { opacity: 1; border-color: #f1c40f; background: rgba(241, 196, 15, 0.1); }
+.ach-item strong { display: block; color: #f1c40f; font-size: 12px; margin-bottom: 2px;}
+
+.mg-bar-bg { width: 100%; height: 30px; background: #222; border-radius: 15px; overflow: hidden; border: 2px solid #fff; margin-top: 15px; }
+.mg-fill { height: 100%; width: 50%; background: linear-gradient(90deg, #e74c3c, #f1c40f, #2ecc71); transition: width 0.1s; }
+
+#sleep-blackout { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #000; z-index: 90; display: flex; justify-content: center; align-items: center; opacity: 0; pointer-events: none; transition: opacity 1s ease-in-out; }
+.sleep-text { color: white; font-size: 40px; letter-spacing: 5px; animation: pulse 2s infinite; }
+@keyframes pulse { 0% { opacity: 0.5; } 50% { opacity: 1; } 100% { opacity: 0.5; } }
+#game-over { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0,0,0,0.9); z-index: 100; display: flex; flex-direction: column; justify-content: center; align-items: center; color: white; text-align: center; pointer-events: auto; }
+#btn-restart { padding: 15px 30px; font-size: 18px; background: #2ecc71; color: white; border: none; border-radius: 10px; margin-top: 20px;}
